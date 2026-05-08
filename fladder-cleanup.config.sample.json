@@ -1,0 +1,107 @@
+{
+    // ==========================================================================
+    // Fladder Cleanup Configuration — sample / template
+    // ==========================================================================
+    // Copy this file to fladder-cleanup.config.json and edit. The live file is
+    // gitignored; this sample is checked in and is the canonical reference for
+    // every available field.
+    //
+    // This is JSON with line (//) and block (/* */) comments allowed. The
+    // script strips comments before parsing. All paths use double backslashes
+    // on Windows (e.g., "C:\\Fladder\\Synced") because backslash is the JSON
+    // escape character.
+    //
+    // No secrets in this file. Access tokens live in Windows Credential
+    // Manager under names like FladderCleanup:<user>@<server>; create them
+    // with -AddUser (interactive, also writes a new entry into this file)
+    // or refresh an existing one with -RefreshToken. -SetupCredential is
+    // retained for legacy/scripted use.
+
+    // Where Fladder stores its synced media. The script walks each user's
+    // <userId> subfolder under this path looking for GUID-named episode
+    // folders to clean up.
+    "fladderSyncRoot": "C:\\Fladder\\Synced",
+
+    // Where to write the log file. The script appends to this on every run.
+    // Directory will be created if it doesn't exist. Optional; defaults to
+    // cleanup.log next to the script.
+    "logPath": "C:\\scripts\\fladdersync\\cleanup.log",
+
+    // Network timeout (seconds) for individual HTTP calls to Jellyfin. Keeps
+    // the script from hanging indefinitely on misconfigured URLs or
+    // unreachable servers. Default: 15.
+    "connectionTimeoutSec": 15,
+
+    // If true and Fladder is detected running on a real (non-dry-run) cleanup,
+    // abort immediately instead of prompting. Dry-runs ignore this and
+    // continue unconditionally (they don't touch any files). Default: false.
+    "abortIfFladderRunning": false,
+
+    // ==========================================================================
+    // Servers
+    // ==========================================================================
+    // One entry per Jellyfin server. Server names must be unique. User names
+    // must be unique within a server (across servers is fine — credentials are
+    // stored as FladderCleanup:<user>@<server>).
+    //
+    //   "name"                = friendly server identifier used in CLI args,
+    //                           credential targets, and log prefixes.
+    //                           Lowercase, no spaces.
+    //
+    //   "jellyfinUrl"         = your Jellyfin server URL. No trailing slash.
+    //
+    //   "allowSelfSignedCert" = optional. Set to true if this server uses a
+    //                           self-signed TLS certificate. WARNING: enabling
+    //                           this on ANY targeted server disables cert
+    //                           validation for the entire script run, including
+    //                           calls to other servers in the same run.
+    //                           Default: false.
+    //
+    //   "users"               = at least one entry per server. Each user:
+    //
+    //       "name"      = friendly identifier used in CLI args, log lines,
+    //                     and the credential target. Lowercase, no spaces.
+    //
+    //       "userId"    = the Jellyfin user GUID. Easiest way to find it:
+    //                     it's the top-level GUID folder name directly under
+    //                     fladderSyncRoot for that user.
+    //
+    //       "tagFilter" = optional. If non-empty, only watched episodes whose
+    //                     PARENT SERIES has at least one of these tags will be
+    //                     cleaned up. Empty list = clean any watched episode.
+    //
+    // Run `.\Invoke-FladderCleanup.ps1 -SetupCredential` once to walk every
+    // (server, user) pair and store its access token. Use -ServerName /
+    // -UserName to target a single pair.
+
+    "servers": [
+        {
+            "name": "home",
+            "jellyfinUrl": "https://jellyfin.example.com:8920",
+            "allowSelfSignedCert": false,
+            "users": [
+                {
+                    "name": "alice",
+                    "userId": "00000000000000000000000000000000",
+                    "tagFilter": []
+                }
+                // Add more users on this server by uncommenting and editing:
+                // ,
+                // {
+                //     "name": "bob",
+                //     "userId": "PASTE_JELLYFIN_USER_GUID_HERE",
+                //     "tagFilter": ["sync-me"]
+                // }
+            ]
+        }
+        // Add more servers by uncommenting and editing:
+        // ,
+        // {
+        //     "name": "cabin",
+        //     "jellyfinUrl": "https://jellyfin.cabin.example.com",
+        //     "users": [
+        //         { "name": "alice", "userId": "PASTE_OTHER_GUID_HERE", "tagFilter": [] }
+        //     ]
+        // }
+    ]
+}

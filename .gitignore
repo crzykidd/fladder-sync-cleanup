@@ -1,0 +1,22 @@
+# Logs and runtime data
+cleanup.log
+*.log
+
+# Live config — contains server URLs and userIds, and may be modified by the
+# script (e.g., -AddUser writes to it after backing up to .bak). The sample
+# file fladder-cleanup.config.sample.json is the documented template and IS
+# checked in.
+fladder-cleanup.config.json
+fladder-cleanup.config.json.bak
+fladder-cleanup.config.json.migrated.json
+
+# OS junk
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Editor junk
+.vscode/
+.idea/
+*.swp
+*~
