@@ -1,3 +1,4 @@
+# This is being archived, never actually used it.
 # Fladder Cleanup Script
 
 A Windows PowerShell script that removes watched episodes from your local Fladder sync folder, freeing up disk space and keeping your downloads in sync with what you've actually watched. Supports multiple Fladder users on the same machine, with secure per-user credential storage via Windows Credential Manager.
